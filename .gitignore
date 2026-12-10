@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+.localized
+
+# Office temp/lock files
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Archivos grandes / instaladores
+*.dmg
+*.zip
+*.parquet

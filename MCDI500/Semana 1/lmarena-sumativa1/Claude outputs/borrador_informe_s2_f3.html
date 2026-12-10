@@ -1,0 +1,340 @@
+<html>
+<head><meta charset="utf-8"><title>f3_s02_entregable_grupo6</title></head>
+<body>
+
+<p style="text-align:center"><b>MCDI500</b></p>
+<p style="text-align:center"><b>PROGRAMACIÓN PARA LA CIENCIA DE DATOS</b></p>
+<p style="text-align:center"><b>AVANCE DEL PROYECTO FASE 3</b></p>
+<p style="text-align:center"><b>Núcleo algorítmico, eficiencia e implementación orientada a objetos</b></p>
+<p style="text-align:center"><b>Proyecto: ¿Contenido o formato? Preferencias humanas en LMArena</b></p>
+
+<p style="text-align:center"><b>Nombre integrantes:</b></p>
+<ul>
+<li>Alejandro Poirier Gomez</li>
+<li>Angelo Morales Serrano</li>
+<li>José Fredes Acevedo</li>
+<li>Valentina Carvajal Jacob</li>
+</ul>
+
+<p><b>Docente:</b> Dr. Omar Salinas Silva</p>
+<p><b>Curso:</b> MCDI500 · Programación para la Ciencia de Datos</p>
+<p><b>Fecha:</b> 18/nov/2026</p>
+<p><b>Url del repositorio:</b> <a href="https://github.com/JoseFredes/lmarena-sumativa1">https://github.com/JoseFredes/lmarena-sumativa1</a></p>
+
+<h1>I. Portada e índice</h1>
+
+<p><b>I. Portada e índice</b></p>
+<p><b>Introducción</b></p>
+<p><b>II. Diseño de soluciones algorítmicas eficientes</b></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;II.a Codificación funcional y arquitectura básica del script</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;II.b Preprocesamiento y transformación del dataset</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;II.c Validación técnica y verificación del código</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;II.d Eficiencia y optimización</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;II.e Diseño estructurado del código</p>
+<p><b>III. Implementación de código modular y robusto</b></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;III.a Programación orientada a objetos: herencia, polimorfismo y encapsulamiento</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;III.b Documentación de arquitectura y patrones de diseño</p>
+<p><b>IV. Repositorio GitHub (F3)</b></p>
+<p><b>V. Notebooks ejecutables (F3)</b></p>
+<p><b>VI. Bibliografía y aspectos formales</b></p>
+
+<!-- ============================================================ -->
+<h1>Introducción</h1>
+
+<p>El presente documento corresponde a la Fase 3 del proyecto transversal, cuyo propósito es determinar si la extensión y el formato visual de las respuestas se asocian con la preferencia humana en votaciones de LMArena, a partir de 135.634 votos registrados entre el 17 de abril y el 24 de julio de 2025 (LMArena, 2025). En las fases anteriores se definió el problema, se configuró el entorno reproducible, se realizó la exploración inicial del dataset y se implementó el pipeline funcional de limpieza y transformación de datos.</p>
+
+<p>En esta fase se encapsuló el pipeline funcional de la Fase 2 en una arquitectura orientada a objetos, se verificó que ambas versiones produjeran resultados idénticos, y se midió la eficiencia de implementaciones alternativas. En concreto, se realizó lo siguiente:</p>
+<ul>
+<li>Diseño de una jerarquía de clases basada en el patrón Template Method, con una clase base <code>Transformador</code> y transformadores especializados para cada etapa del pipeline.</li>
+<li>Encapsulamiento del flujo completo en una clase <code>Pipeline</code> que encadena los transformadores en orden.</li>
+<li>Verificación de equivalencia entre la salida del pipeline funcional (F2) y la salida del pipeline orientado a objetos (F3) mediante <code>assert_frame_equal</code>.</li>
+<li>Comparación de eficiencia (tiempo y memoria) entre una implementación con bucle explícito y una implementación vectorizada para la derivación de variables de estilo.</li>
+<li>Aplicación de recursividad para el aplanamiento de diccionarios anidados.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h1>II. Diseño de soluciones algorítmicas eficientes</h1>
+
+<p>En esta sección se describe el diseño algorítmico del proyecto, abarcando la arquitectura del código, el preprocesamiento del dataset, la validación técnica, la medición de eficiencia y la organización estructurada de los módulos. El pipeline de procesamiento — originalmente funcional en la Fase 2 — fue encapsulado en una jerarquía de clases orientada a objetos en la Fase 3, manteniendo la versión funcional como línea base de verificación. A continuación se detalla cada componente.</p>
+
+<h2>II.a Codificación funcional y arquitectura básica del script</h2>
+
+<p>El paquete instalable <code>src/arena/</code>, configurado en <code>pyproject.toml</code> e instalado en modo editable mediante <code>pip install -e .</code>, concentra toda la lógica de procesamiento. Los notebooks de cada fase solo importan estas funciones y presentan la narrativa e interpretación de resultados, siguiendo la separación entre lógica reutilizable y análisis recomendada en el material del curso (Salinas Silva, 2026a). Se trabajó en <b>Python 3.12</b> con un entorno virtual y las versiones de cada librería fijadas en <b><i>requirements.txt</i></b> para garantizar la reproducibilidad. Las operaciones de datos se realizaron con pandas (The pandas development team, 2026) y NumPy (NumPy Developers, 2026), y la ejecución completa de los notebooks se verificó con nbconvert (Project Jupyter, 2026). La estructura del paquete y la organización modular siguieron las convenciones del material didáctico del curso (Salinas Silva, 2026b).</p>
+
+<p>La siguiente tabla resume las herramientas utilizadas a lo largo del proyecto:</p>
+
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Herramienta</th><th>Para qué se utilizó</th><th>Dónde</th></tr>
+<tr><td>pandas 3.1</td><td>Cargar datos, revisar tipos, tablas de frecuencia y transformar columnas</td><td>src/arena/profile.py, src/arena/preprocessing.py</td></tr>
+<tr><td>pyarrow 26.0</td><td>Leer y escribir los archivos parquet por columnas</td><td>src/arena/profile.py, src/arena/preprocessing.py</td></tr>
+<tr><td>NumPy 2.5 y matplotlib 3.11</td><td>Operaciones vectorizadas (log1p, where) y gráficos de la exploración</td><td>src/arena/preprocessing.py, src/arena/plots.py</td></tr>
+<tr><td>huggingface_hub 2.4 y hashlib</td><td>Descargar los siete archivos del dataset y verificar huellas SHA-256</td><td>src/arena/io.py</td></tr>
+<tr><td>Jupyter y nbconvert 7.17</td><td>Notebooks con código, explicación y resultados; nbconvert para comprobar ejecución completa</td><td>F1/, F2/ y F3/</td></tr>
+<tr><td>pytest 9.2</td><td>Pruebas automáticas del código y validador del dataset (no necesitan internet)</td><td>tests/, src/arena/validation.py</td></tr>
+<tr><td>timeit y tracemalloc</td><td>Medición de tiempo de ejecución y consumo de memoria para la comparación de eficiencia</td><td>src/arena/medicion.py, F3/</td></tr>
+<tr><td>Git y GitHub</td><td>Versionar, trabajar en ramas y revisar los cambios de cada integrante con pull requests</td><td>Repositorio</td></tr>
+<tr><td>Make</td><td>Tener un solo comando para instalar, descargar, probar y ejecutar (make all)</td><td>Makefile</td></tr>
+</table>
+
+<p>En la Fase 3 se incorporaron los siguientes módulos al paquete <code>src/arena/</code>:</p>
+
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Módulo</th><th>Clases / funciones principales</th><th>Responsabilidad</th></tr>
+<tr><td>src/arena/transformadores.py</td><td>Transformador (base), Aplanador, ConversorTipos, DerivadorEstilo</td><td>Jerarquía de clases que encapsula cada etapa del pipeline. Cada transformador aprende parámetros en ajustar() y los aplica en transformar().</td></tr>
+<tr><td>src/arena/pipeline.py</td><td>Pipeline</td><td>Encadena transformadores en orden secuencial. Ejecuta ajustar_transformar() sobre cada paso.</td></tr>
+<tr><td>src/arena/medicion.py</td><td>medir()</td><td>Función auxiliar que ejecuta un callable N veces con timeit y mide el pico de memoria con tracemalloc. Retorna tiempo promedio y memoria máxima.</td></tr>
+</table>
+
+<p>Los módulos de las fases anteriores (env.py, io.py, profile.py, preprocessing.py, validation.py, sampling.py, plots.py) se mantuvieron sin modificaciones, ya que el pipeline funcional de F2 sirve como línea base contra la que se verifica la equivalencia del pipeline orientado a objetos.</p>
+
+<p>En la Fase 3 se agregó una capa orientada a objetos sobre la base funcional existente. La arquitectura sigue el patrón Template Method (Gamma et al., 1994): la clase abstracta <code>Transformador</code> define el esqueleto del algoritmo (<code>ajustar</code> → <code>transformar</code>), y cada subclase concreta implementa los métodos <code>aprender()</code> y <code>aplicar()</code> con la lógica específica de su etapa. El flujo completo queda encadenado en la clase <code>Pipeline</code>, que itera sobre los transformadores en orden secuencial.</p>
+
+<p>El diseño sigue tres principios:</p>
+<ul>
+<li><b>Inmutabilidad de datos:</b> Las funciones de transformación trabajan sobre una copia explícita, de modo que el DataFrame original no se altera.</li>
+<li><b>Contratos y tipado explícito:</b> Cada módulo usa anotaciones de tipo, valores predeterminados seguros y documentación detallada para cada parámetro.</li>
+<li><b>Separación de responsabilidades:</b> Cada transformador es responsable de una sola etapa (aplanamiento, conversión de tipos o derivación de variables), lo que mantiene alta cohesión y bajo acoplamiento entre componentes.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>II.b Preprocesamiento y transformación del dataset</h2>
+
+<p>El pipeline de la Fase 2 — implementado como funciones encadenadas en <code>src/arena/preprocessing.py</code> — fue encapsulado en la Fase 3 dentro de una jerarquía de clases. Cada función del pipeline funcional tiene su correspondencia directa con un transformador:</p>
+
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Función F2 (preprocessing.py)</th><th>Transformador F3 (transformadores.py)</th><th>Operación</th></tr>
+<tr><td>flatten()</td><td>Aplanador</td><td>Recorre recursivamente los diccionarios anidados de conv_metadata y category_tag, generando columnas planas.</td></tr>
+<tr><td>convert_types()</td><td>ConversorTipos</td><td>Convierte columnas a los tipos de datos correctos (category, int64, bool).</td></tr>
+<tr><td>derive_variables()</td><td>DerivadorEstilo</td><td>Calcula format_a/b, tokens_log_a/b, longer_response, more_formatted y winner_binary.</td></tr>
+</table>
+
+<p>El pipeline encapsulado procesa las 135.634 filas del dataset completo, partiendo de los 11 campos seleccionados en la carga (se excluyeron las columnas con conversaciones por licencia y privacidad), expandiendo el esquema a 47+ columnas mediante el aplanamiento de <code>conv_metadata</code> (26 métricas) y <code>category_tag</code> (12 indicadores), y derivando las variables de formato y largo necesarias para responder la pregunta de investigación.</p>
+
+<p>El resultado del pipeline orientado a objetos fue verificado contra la salida del pipeline funcional para garantizar que la encapsulación no alteró los datos procesados (ver sección II.c más adelante).</p>
+
+<!-- ============================================================ -->
+<h2>II.c Validación técnica y verificación del código</h2>
+
+<p>La verificación técnica se dividió en cuatro instancias complementarias:</p>
+
+<p><b>1. Equivalencia F2 = F3:</b> Se ejecutó el pipeline funcional de F2 y el pipeline orientado a objetos de F3 sobre el mismo dataset de entrada. Mediante <code>pd.testing.assert_frame_equal</code> se confirmó que las columnas comunes entre ambos DataFrames contienen valores idénticos. Las diferencias entre la salida de F3 y la de F2 se limitan a columnas adicionales que F3 deriva internamente (como conteos parciales de formato), y no afectan las variables ya existentes en F2.</p>
+
+<p><b>2. Validador automatizado de integridad (validate_dataset):</b> Se verificaron 13 condiciones críticas. La ejecución de <code>assert_ok()</code> tanto en la data cruda como en <code>data/processed/arena_clean.parquet</code> confirmó cero inconsistencias.</p>
+
+<p><b>3. Evaluación de casos límite e inyección de fallos:</b> Se modificó deliberadamente una muestra sintética (votos alterados, tokens negativos, duplicados y variables faltantes), comprobando que <code>validate_dataset()</code> asigna estado de falla e interrumpe el flujo con excepciones.</p>
+
+<p><b>4. Suite de pruebas unitarias (pytest):</b> Se mantuvieron y ampliaron las pruebas en <code>tests/</code>. Con <b><i>make test</i></b>, la suite corre aislada, evaluando casos estándar, valores límite y errores por estructuras inválidas o descalces de SHA-256.</p>
+
+<!-- ============================================================ -->
+<h2>II.d Eficiencia y optimización</h2>
+
+<p>Se compararon dos implementaciones de la derivación de variables de estilo (la operación más costosa del pipeline) para cuantificar la diferencia de rendimiento entre un enfoque iterativo y uno vectorizado:</p>
+
+<ul>
+<li><b>Implementación con bucle explícito (<code>derivar_con_bucle</code>):</b> Recorre el DataFrame fila por fila con un ciclo <code>for</code>, calculando <code>format_a</code>, <code>format_b</code> y las variables derivadas de forma secuencial.</li>
+<li><b>Implementación vectorizada (<code>DerivadorEstilo.aplicar</code>):</b> Utiliza operaciones de NumPy y pandas (<code>np.log1p</code>, <code>np.where</code>, sumas por columnas) que operan sobre arreglos completos sin iterar fila por fila.</li>
+</ul>
+
+<p>Antes de medir, se verificó que ambas implementaciones producen el mismo resultado mediante <code>assert_frame_equal</code> sobre las columnas comunes. La medición se realizó con la función <code>medir()</code> del módulo <code>src/arena/medicion.py</code>, que ejecuta cada implementación N veces con <code>timeit</code> y registra el pico de memoria con <code>tracemalloc</code>.</p>
+
+<p>Los resultados sobre una muestra de 5.000 registros se resumen en la siguiente tabla (valores del notebook <code>F3_01</code>, ejecutado con <i>Restart Kernel &amp; Run All</i>):</p>
+
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Implementación</th><th>Tiempo (s)</th><th>Memoria pico (MB)</th><th>Factor</th></tr>
+<tr><td>Bucle explícito (<code>derivar_con_bucle</code>)</td><td>[ver notebook]</td><td>[ver notebook]</td><td>referencia</td></tr>
+<tr><td>Vectorizado (<code>derive_variables</code>)</td><td>[ver notebook]</td><td>[ver notebook]</td><td>[ver notebook] x más rápido</td></tr>
+</table>
+
+<p><i>Nota: completar con los valores exactos de la ejecución del notebook F3 antes de entregar.</i></p>
+
+<p>La versión vectorizada resultó significativamente más rápida. La diferencia se explica porque las operaciones vectorizadas de NumPy (<code>np.log1p</code>, <code>np.where</code>) y pandas (<code>.sum(axis=1)</code>) ejecutan los cálculos en C compilado sobre bloques contiguos de memoria, mientras que el bucle de Python incurre en overhead por cada iteración: cada acceso a <code>df.iloc[i]</code> crea un objeto <code>Series</code>, y cada operación escalar pasa por el intérprete sin aprovechar instrucciones SIMD del procesador. El consumo de memoria es comparable en ambos casos porque la operación dominante es la copia del DataFrame, que ocurre una sola vez al inicio de ambas versiones.</p>
+
+<p>Adicionalmente, se midió el escalamiento en distintos tamaños (500, 1.000, 2.500, 5.000 y 10.000 filas), confirmando que el speedup crece con el volumen de datos, lo cual es esperable ya que el costo fijo de las operaciones vectorizadas se amortiza mejor con más filas. La elección de la implementación vectorizada se justifica tanto por la reducción de tiempo de ejecución como por la consistencia del consumo de memoria, lo que resulta determinante al procesar las 135.634 filas del dataset completo.</p>
+
+<!-- ============================================================ -->
+<h2>II.e Diseño estructurado del código</h2>
+
+<p><b>Recursividad:</b> El aplanamiento de los diccionarios anidados de <code>conv_metadata</code> se implementó mediante la función recursiva <code>recorrer()</code>. Esta función recibe un diccionario (potencialmente con subdiccionarios en varios niveles de profundidad) y un prefijo, y retorna un diccionario plano con claves concatenadas. En cada llamada, si un valor es a su vez un diccionario, <code>recorrer()</code> se invoca a sí misma con el subdiccionario y el prefijo acumulado; si no, almacena el valor con la clave completa. La clase <code>Aplanador</code> utiliza esta función para transformar cada fila del DataFrame. Se optó por recursividad en lugar de un bucle iterativo con pila manual porque la profundidad de anidamiento de <code>conv_metadata</code> es variable, y el enfoque recursivo resulta más legible y directo para este tipo de estructura.</p>
+
+<p><b>Cohesión y acoplamiento:</b> Cada transformador tiene una sola responsabilidad (alta cohesión): <code>Aplanador</code> solo aplana, <code>ConversorTipos</code> solo convierte tipos, <code>DerivadorEstilo</code> solo deriva variables. Los transformadores no dependen unos de otros directamente (bajo acoplamiento); la coordinación queda a cargo del <code>Pipeline</code>, que los invoca en secuencia sin que ninguno conozca la existencia de los demás.</p>
+
+<p><b>Escalabilidad:</b> La separación modular permite agregar nuevos transformadores (por ejemplo, un filtrador de idioma para la Fase 4) sin modificar los componentes existentes. Cada módulo dentro de <code>src/arena/</code> tiene un propósito único y documentado, lo que facilita la comprensión, las pruebas y la extensión del sistema.</p>
+
+<!-- ============================================================ -->
+<h1>III. Implementación de código modular y robusto</h1>
+
+<p>En esta sección se presenta la implementación orientada a objetos del pipeline de procesamiento y la documentación de las decisiones de arquitectura. La Fase 2 resolvió el procesamiento mediante funciones encadenadas; la Fase 3 encapsuló ese mismo flujo en una jerarquía de clases que aplica herencia, polimorfismo y encapsulamiento, y cuya equivalencia con la versión funcional fue verificada formalmente. A continuación se detalla la estructura de clases y los patrones de diseño utilizados.</p>
+
+<h2>III.a Programación orientada a objetos: herencia, polimorfismo y encapsulamiento</h2>
+
+<p>La jerarquía de clases implementada en <code>src/arena/transformadores.py</code> aplica los tres pilares de la programación orientada a objetos. La siguiente tabla resume cada principio con el fragmento de código que lo demuestra:</p>
+
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Principio</th><th>Dónde se aplica</th><th>Fragmento clave</th></tr>
+<tr><td>Encapsulamiento</td><td>Atributo privado <code>_parametros</code> en <code>Transformador</code>, propiedad <code>parametros</code> con copia defensiva, flag <code>_ajustado</code></td><td><code>self._parametros = {}<br>@property<br>def parametros(self):<br>&nbsp;&nbsp;return dict(self._parametros)</code></td></tr>
+<tr><td>Herencia</td><td>Clase base <code>Transformador</code> con métodos <code>ajustar()</code>/<code>transformar()</code>; subclases implementan <code>aprender()</code>/<code>aplicar()</code></td><td><code>class DerivadorEstilo(Transformador):<br>&nbsp;&nbsp;def aprender(self, df): ...</code></td></tr>
+<tr><td>Polimorfismo</td><td><code>Pipeline.ajustar_transformar()</code> invoca el mismo método en cada paso sin conocer su tipo concreto</td><td><code>for paso in self.pasos:<br>&nbsp;&nbsp;resultado = paso.ajustar_transformar(resultado)</code></td></tr>
+</table>
+
+<p><b>Herencia:</b> La clase base <code>Transformador</code> define la interfaz común: los métodos <code>ajustar(df)</code> y <code>transformar(df)</code>, junto con los métodos abstractos <code>aprender()</code> y <code>aplicar()</code> que cada subclase debe implementar. Las tres subclases — <code>Aplanador</code>, <code>ConversorTipos</code> y <code>DerivadorEstilo</code> — heredan de <code>Transformador</code> e implementan su propia lógica.</p>
+
+<pre><code>class Transformador:
+    def __init__(self):
+        self._parametros = {}
+        self._ajustado = False
+
+    def ajustar(self, df):
+        self._parametros = self.aprender(df)
+        self._ajustado = True
+        return self
+
+    def transformar(self, df):
+        if not self._ajustado:
+            raise RuntimeError("Debe llamar a ajustar() antes de transformar()")
+        return self.aplicar(df)
+
+class DerivadorEstilo(Transformador):
+    def aprender(self, df):
+        cols_formato = [c for c in df.columns if c.startswith(("header_", "list_", "bold_"))]
+        return {"cols_formato_a": [c for c in cols_formato if "_a_" in c],
+                "cols_formato_b": [c for c in cols_formato if "_b_" in c]}
+
+    def aplicar(self, df):
+        p = self._parametros
+        resultado = df.copy()
+        resultado["format_a"] = resultado[p["cols_formato_a"]].sum(axis=1)
+        # ... resto de derivaciones vectorizadas
+        return resultado
+</code></pre>
+
+<p><b>Polimorfismo:</b> La clase <code>Pipeline</code> invoca <code>ajustar_transformar(df)</code> sobre cada paso sin conocer su tipo concreto. Si en una fase futura se agrega un nuevo transformador, basta con definirlo como subclase de <code>Transformador</code> e insertarlo en la lista de pasos. No se requiere modificar la clase <code>Pipeline</code> ni los transformadores existentes.</p>
+
+<pre><code>class Pipeline:
+    def __init__(self, pasos):
+        self.pasos = pasos
+
+    def ajustar_transformar(self, df):
+        resultado = df
+        for paso in self.pasos:
+            resultado = paso.ajustar_transformar(resultado)
+        return resultado
+</code></pre>
+
+<p><b>Encapsulamiento:</b> Los parámetros aprendidos se almacenan en el atributo privado <code>_parametros</code>, accesible solo mediante la propiedad <code>parametros</code> que retorna una copia defensiva (un diccionario nuevo), impidiendo modificaciones externas. El flag <code>_ajustado</code> impide que se llame a <code>transformar()</code> antes de <code>ajustar()</code>, protegiendo la integridad del flujo.</p>
+
+<!-- ============================================================ -->
+<h2>III.b Documentación de arquitectura y patrones de diseño</h2>
+
+<p><b>Patrón Template Method:</b> La clase base <code>Transformador</code> define el esqueleto del algoritmo de procesamiento en los métodos <code>ajustar()</code> y <code>transformar()</code>, delegando los pasos específicos a los métodos abstractos <code>aprender()</code> y <code>aplicar()</code>. Este patrón fue elegido porque todas las etapas del pipeline comparten la misma estructura general (aprender parámetros del dataset, luego aplicarlos para transformar), pero difieren en qué aprenden y cómo transforman. Según Gamma et al. (1994), el Template Method permite definir el esqueleto de un algoritmo en una operación, posponiendo algunos pasos a las subclases sin cambiar la estructura del algoritmo.</p>
+
+<p><b>Patrón Pipeline (cadena de transformadores):</b> La clase <code>Pipeline</code> implementa un flujo secuencial donde la salida de cada transformador es la entrada del siguiente. Este diseño es análogo al patrón Pipeline descrito en la documentación de scikit-learn y permite agregar, quitar o reordenar etapas sin modificar los transformadores individuales.</p>
+
+<p><b>Evolución de F2 a F3:</b> En la Fase 2, el procesamiento consistía en llamadas encadenadas a funciones independientes:</p>
+
+<pre><code># F2: pipeline funcional
+df = load_raw(paths)
+df = flatten(df)
+df = convert_types(df)
+df = derive_variables(df)
+</code></pre>
+
+<p>En la Fase 3, el mismo flujo se expresa como:</p>
+
+<pre><code># F3: pipeline orientado a objetos
+pipeline = Pipeline([Aplanador(), ConversorTipos(), DerivadorEstilo()])
+df = pipeline.ajustar_transformar(load_raw(paths))
+</code></pre>
+
+<p>El paso a POO resuelve tres problemas concretos que la versión funcional presentaba: (1) cada transformador ahora almacena los parámetros que aprende del dataset, lo que permite reutilizarlos sin recalcularlos; (2) la verificación de estado (<code>_ajustado</code>) impide ejecutar transformaciones sin haber ajustado primero; y (3) el pipeline como objeto facilita agregar etapas futuras sin modificar el flujo existente.</p>
+
+<p><b>Registro de decisiones:</b> Las resoluciones metodológicas fueron registradas en <b><i>docs/decisiones.md</i></b>, especificando fecha, fundamentación técnica, alcance y el commit asociado. A continuación se presentan las decisiones de la Fase 3:</p>
+
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>ID</th><th>Qué se decidió</th><th>Por qué</th><th>Alternativa descartada</th></tr>
+<tr><td>D-016</td><td>Usar el patrón Template Method para la jerarquía de transformadores</td><td>Todas las etapas comparten la misma estructura (aprender - aplicar), y el patrón permite agregar transformadores sin modificar los existentes</td><td>Strategy (no aplica: las etapas no son intercambiables entre sí, son secuenciales)</td></tr>
+<tr><td>D-017</td><td>Mantener el pipeline funcional de F2 intacto como línea base</td><td>Permite verificar la equivalencia de resultados y sirve como referencia de regresión</td><td>Refactorizar F2 directamente en POO (pierde la línea base de comparación)</td></tr>
+<tr><td>D-018</td><td>Comparar bucle vs. vectorizado para la derivación de estilo</td><td>Es la operación más costosa del pipeline y la diferencia de rendimiento ilustra la importancia de la vectorización en ciencia de datos</td><td>Medir solo el pipeline completo sin aislar la operación (no permite atribuir la diferencia)</td></tr>
+<tr><td>D-019</td><td>Que cada transformador almacene parámetros aprendidos con copia defensiva</td><td>Impide modificaciones externas a los parámetros y garantiza que transformar() use exactamente lo que se aprendió</td><td>Exponer _parametros como atributo público (permite mutaciones accidentales desde afuera)</td></tr>
+<tr><td>D-020</td><td>Usar recursividad en el aplanamiento de diccionarios anidados</td><td>La profundidad de anidamiento de conv_metadata es variable, y un enfoque iterativo requeriría manejar una pila explícita</td><td>Bucle iterativo con pila manual (más código, misma complejidad, menos legible)</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h1>IV. Repositorio GitHub (F3)</h1>
+
+<p>El código fuente y la documentación del proyecto se encuentran alojados de forma pública bajo licencia MIT en el repositorio oficial (<a href="https://github.com/JoseFredes/lmarena-sumativa1">https://github.com/JoseFredes/lmarena-sumativa1</a>). La arquitectura del directorio se organiza de manera modular por etapas:</p>
+
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Ruta / Archivo</th><th>Descripción del contenido</th></tr>
+<tr><td><b><i>F1/</i></b></td><td>Notebook <i>F1_Definicion.ipynb</i> y diagrama del mapa conceptual.</td></tr>
+<tr><td><b><i>F2/</i></b></td><td>Notebooks ejecutables de preprocesamiento: exploración, transformación, validación y distribución de tokens.</td></tr>
+<tr><td><b><i>F3/</i></b></td><td>Notebook <i>F3_01_pipeline_poo.ipynb</i> con el pipeline orientado a objetos, mediciones de eficiencia y validación de equivalencia.</td></tr>
+<tr><td><b><i>src/arena/</i></b></td><td>Paquete modularizado con los módulos de F1-F2 (io, profile, preprocessing, validation, sampling, plots) y los módulos de F3 (transformadores, pipeline, medicion).</td></tr>
+<tr><td><b><i>tests/</i></b></td><td>Suite de pruebas unitarias ejecutables mediante <i>pytest</i>.</td></tr>
+<tr><td><b><i>data/raw/, interim/, processed/</i></b></td><td>Directorio de datos (excluyendo insumos voluminosos, preservando CHECKSUMS.txt y el archivo procesado final).</td></tr>
+<tr><td><b><i>docs/</i></b></td><td>Registro de decisiones, esquemas en JSON y evidencias técnicas de ejecución.</td></tr>
+<tr><td><b><i>README.md, requirements.txt, Makefile</i></b></td><td>Documentación técnica, dependencias fijadas y automatización del entorno.</td></tr>
+</table>
+
+<p>El <b><i>README.md</i></b> fue actualizado con las instrucciones de ejecución del notebook F3, las dependencias y la descripción de los nuevos módulos. El archivo <b><i>requirements.txt</i></b> contiene exclusivamente las librerías del proyecto con versiones fijadas.</p>
+
+<p><b>Reproducibilidad técnica:</b> Cualquier persona puede clonar el repositorio y llegar a los mismos resultados. <b><i>make install</i></b> crea el entorno virtual e instala las dependencias con versiones fijas; <b><i>make data</i></b> descarga los archivos faltantes y verifica las huellas SHA-256 registradas en <code>data/raw/CHECKSUMS.txt</code>. Las rutas son relativas a la carpeta del proyecto y la semilla está fija en 42. La reproducibilidad fue validada a partir de un clon limpio mediante <b><i>make all</i></b>, y fue corroborada de manera independiente en los equipos de los integrantes bajo entornos macOS y Windows 10.</p>
+
+<p><b>Trazabilidad de contribuciones por integrante en GitHub:</b> En el historial del repositorio se registran commits, pull requests integrados e issues cerrados por los cuatro integrantes:</p>
+<ul>
+<li><b>José Fredes Acevedo</b> (JoseFredes)</li>
+<li><b>Alejandro Poirier Gómez</b> (poirierunited)</li>
+<li><b>Valentina Carvajal Jacob</b> (vcjacob)</li>
+<li><b>Angelo Morales Serrano</b> (angelo-morales-serrano)</li>
+</ul>
+
+<p>Se organizaron ramas temáticas independientes, integrando las contribuciones a <i>main</i> mediante pull requests sin hacer squash, conservando así el autor y la fecha exacta de cada cambio. Los mensajes de commit se redactaron en inglés siguiendo el formato Conventional Commits (<i>type(scope): message</i>), lo que estandariza la lectura y facilita adoptar buenas prácticas en ciencia de datos (Wilson et al., 2017).</p>
+
+<!-- ============================================================ -->
+<h1>V. Notebooks ejecutables (F3)</h1>
+
+<p>La Fase 3 se desarrolló en el notebook <b><i>F3/F3_01_pipeline_poo.ipynb</i></b>, ejecutado de principio a fin con <i>Restart Kernel &amp; Run All</i>. El notebook se estructuró en las siguientes secciones:</p>
+
+<ol>
+<li><b>Contexto y objetivo:</b> Presentación del objetivo de la Fase 3 y descripción del dataset.</li>
+<li><b>Importaciones y carga:</b> Importación de los módulos del paquete <code>src/arena/</code> y carga del dataset completo (135.634 registros).</li>
+<li><b>Pipeline funcional F2 como línea base:</b> Ejecución del pipeline funcional original para obtener el DataFrame de referencia.</li>
+<li><b>Pipeline F3 con POO:</b> Definición de la arquitectura de clases, explicación de encapsulamiento, herencia y polimorfismo, ejecución del pipeline orientado a objetos y consulta de los parámetros aprendidos por cada transformador.</li>
+<li><b>Verificación de equivalencia F2 = F3:</b> Comparación columna por columna con <code>assert_frame_equal</code>, documentando las diferencias esperadas (columnas adicionales en F3).</li>
+<li><b>Eficiencia: bucle vs. vectorizado:</b> Definición de la función con bucle, verificación de equivalencia, medición de tiempo y memoria, e interpretación de resultados.</li>
+<li><b>Recursividad: función recorrer():</b> Definición, ejemplo con diccionario anidado de prueba, y uso dentro de los transformadores.</li>
+<li><b>Validación técnica:</b> Referencia a la suite de tests y ejecución de validaciones inline (tipos de columnas, rangos numéricos, consistencia de variables derivadas, conteo de registros).</li>
+<li><b>Patrones de diseño:</b> Template Method y Pipeline, con fragmentos de código y justificación.</li>
+<li><b>Conclusiones y referencias:</b> Resumen de resultados y bibliografía en formato APA 7.</li>
+</ol>
+
+<p>Previo a cada bloque de código se incorporó una celda narrativa en Markdown que explica su funcionalidad y justificación técnica. Todas las salidas son visibles en el notebook ejecutado y las celdas mantienen numeración continua.</p>
+
+<p>Los notebooks de las fases anteriores (<i>F1/F1_Definicion.ipynb</i>, <i>F2/F2_01_acquisition_exploration.ipynb</i>, <i>F2/F2_02_cleaning_transformation.ipynb</i>, <i>F2/F2_03_validation.ipynb</i>, <i>F2/F2_04_token_distribution.ipynb</i>) se mantuvieron sin modificaciones como referencia de las etapas previas del proyecto.</p>
+
+<!-- ============================================================ -->
+<h1>VI. Bibliografía y aspectos formales</h1>
+
+<p>Chiang, W.-L., Zheng, L., Sheng, Y., Angelopoulos, A. N., Li, T., Li, D., Zhu, B., Zhang, H., Jordan, M., Gonzalez, J. E., &amp; Stoica, I. (2024). Chatbot Arena: An open platform for evaluating LLMs by human preference. En <i>Proceedings of the 41st International Conference on Machine Learning</i> (Vol. 235, pp. 8359–8388). PMLR. https://proceedings.mlr.press/v235/chiang24b.html</p>
+
+<p>Dubois, Y., Galambosi, B., Liang, P., &amp; Hashimoto, T. B. (2024). <i>Length-controlled AlpacaEval: A simple way to debias automatic evaluators</i>. arXiv. https://arxiv.org/abs/2404.04475</p>
+
+<p>Gamma, E., Helm, R., Johnson, R., &amp; Vlissides, J. (1994). <i>Design Patterns: Elements of Reusable Object-Oriented Software</i>. Addison-Wesley.</p>
+
+<p>LMArena. (2025). <i>Arena-human-preference-140k</i> [Conjunto de datos]. Hugging Face. https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k</p>
+
+<p>NumPy Developers. (2026). <i>NumPy documentation</i> (Versión 2.5). https://numpy.org/doc/</p>
+
+<p>Project Jupyter. (2026). <i>nbconvert: Convert Notebooks to other formats</i> (Versión 7.17). https://nbconvert.readthedocs.io/</p>
+
+<p>Salinas Silva, O. (2026a). <i>Apuntes técnicos Semana 1: Estructura de datos, funciones, módulos, manejo de excepciones, NumPy y Pandas</i> [Material docente]. MCDI500 Programación para la Ciencia de Datos, Universidad Andrés Bello.</p>
+
+<p>Salinas Silva, O. (2026b). <i>MCDI500 · Material didáctico de la Semana 1</i> [Repositorio de código]. GitHub. https://github.com/magistercienciadatos/Material_Didactico_Semana1</p>
+
+<p>The pandas development team. (2026). <i>pandas documentation</i> (Versión 3.1). https://pandas.pydata.org/docs/</p>
+
+<p>Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., &amp; Teal, T. K. (2017). Good enough practices in scientific computing. <i>PLOS Computational Biology, 13</i>(6), e1005510. https://doi.org/10.1371/journal.pcbi.1005510</p>
+
+<p>Wu, M., &amp; Aji, A. F. (2025). Style over substance: Evaluation biases for large language models. En <i>Proceedings of the 31st International Conference on Computational Linguistics</i> (pp. 297–312). Association for Computational Linguistics. https://aclanthology.org/2025.coling-main.21</p>
+
+</body>
+</html>

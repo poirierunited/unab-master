@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470">
+<rect x="0" y="0" width="760" height="470" fill="#ffffff"/>
+<text x="380.0" y="26.0" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1f2937" text-anchor="middle" font-weight="bold">¿Qué significa “95 % de confianza”? 25 muestras, 25 intervalos</text>
+<line x1="60.0" y1="370.0" x2="720.0" y2="370.0" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="60.0" y1="370.0" x2="60.0" y2="375.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="60.0" y="388.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">40</text>
+<line x1="225.0" y1="370.0" x2="225.0" y2="375.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="225.0" y="388.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">45</text>
+<line x1="390.0" y1="370.0" x2="390.0" y2="375.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="390.0" y="388.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">50</text>
+<line x1="555.0" y1="370.0" x2="555.0" y2="375.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="555.0" y="388.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">55</text>
+<line x1="720.0" y1="370.0" x2="720.0" y2="375.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="720.0" y="388.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">60</text>
+<text x="390.0" y="408.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">Valor del parámetro (p. ej. puntaje promedio)</text>
+<line x1="292.1" y1="358.5" x2="532.0" y2="358.5" stroke="#2563eb" stroke-width="3"/>
+<circle cx="412.1" cy="358.5" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="300.2" y1="346.9" x2="549.6" y2="346.9" stroke="#2563eb" stroke-width="3"/>
+<circle cx="424.9" cy="346.9" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="464.1" y1="335.4" x2="682.5" y2="335.4" stroke="#dc2626" stroke-width="3"/>
+<circle cx="573.3" cy="335.4" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="313.9" y1="323.8" x2="560.1" y2="323.8" stroke="#2563eb" stroke-width="3"/>
+<circle cx="437.0" cy="323.8" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="355.6" y1="312.3" x2="596.3" y2="312.3" stroke="#2563eb" stroke-width="3"/>
+<circle cx="476.0" cy="312.3" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="174.0" y1="300.8" x2="519.0" y2="300.8" stroke="#2563eb" stroke-width="3"/>
+<circle cx="346.5" cy="300.8" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="237.7" y1="289.2" x2="486.2" y2="289.2" stroke="#2563eb" stroke-width="3"/>
+<circle cx="361.9" cy="289.2" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="225.6" y1="277.7" x2="494.6" y2="277.7" stroke="#2563eb" stroke-width="3"/>
+<circle cx="360.1" cy="277.7" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="248.3" y1="266.2" x2="444.7" y2="266.2" stroke="#2563eb" stroke-width="3"/>
+<circle cx="346.5" cy="266.2" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="167.6" y1="254.6" x2="405.4" y2="254.6" stroke="#2563eb" stroke-width="3"/>
+<circle cx="286.5" cy="254.6" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="277.6" y1="243.1" x2="549.0" y2="243.1" stroke="#2563eb" stroke-width="3"/>
+<circle cx="413.3" cy="243.1" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="278.2" y1="231.5" x2="512.4" y2="231.5" stroke="#2563eb" stroke-width="3"/>
+<circle cx="395.3" cy="231.5" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="351.5" y1="220.0" x2="567.7" y2="220.0" stroke="#2563eb" stroke-width="3"/>
+<circle cx="459.6" cy="220.0" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="304.0" y1="208.5" x2="568.7" y2="208.5" stroke="#2563eb" stroke-width="3"/>
+<circle cx="436.3" cy="208.5" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="195.0" y1="196.9" x2="421.2" y2="196.9" stroke="#2563eb" stroke-width="3"/>
+<circle cx="308.1" cy="196.9" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="219.6" y1="185.4" x2="470.4" y2="185.4" stroke="#2563eb" stroke-width="3"/>
+<circle cx="345.0" cy="185.4" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="214.6" y1="173.8" x2="473.9" y2="173.8" stroke="#2563eb" stroke-width="3"/>
+<circle cx="344.3" cy="173.8" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="314.2" y1="162.3" x2="554.4" y2="162.3" stroke="#2563eb" stroke-width="3"/>
+<circle cx="434.3" cy="162.3" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="331.3" y1="150.8" x2="568.4" y2="150.8" stroke="#2563eb" stroke-width="3"/>
+<circle cx="449.8" cy="150.8" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="209.2" y1="139.2" x2="458.3" y2="139.2" stroke="#2563eb" stroke-width="3"/>
+<circle cx="333.7" cy="139.2" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="257.3" y1="127.7" x2="500.9" y2="127.7" stroke="#2563eb" stroke-width="3"/>
+<circle cx="379.1" cy="127.7" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="204.7" y1="116.2" x2="448.7" y2="116.2" stroke="#2563eb" stroke-width="3"/>
+<circle cx="326.7" cy="116.2" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="312.7" y1="104.6" x2="541.6" y2="104.6" stroke="#2563eb" stroke-width="3"/>
+<circle cx="427.2" cy="104.6" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="301.7" y1="93.1" x2="543.3" y2="93.1" stroke="#2563eb" stroke-width="3"/>
+<circle cx="422.5" cy="93.1" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="146.1" y1="81.5" x2="409.5" y2="81.5" stroke="#2563eb" stroke-width="3"/>
+<circle cx="277.8" cy="81.5" r="3.5" fill="#1f2937" fill-opacity="1"/>
+<line x1="390.0" y1="370.0" x2="390.0" y2="70.0" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="390.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16a34a" text-anchor="middle" font-weight="normal">μ verdadero (desconocido en la vida real)</text>
+<text x="380.0" y="440.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">Azules: contienen μ.  Rojos: no lo contienen (1 de 25).</text>
+<text x="380.0" y="458.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">A largo plazo, ~95 % de los intervalos construidos así atrapan el valor verdadero.</text>
+</svg>

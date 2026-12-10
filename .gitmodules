@@ -1,0 +1,12 @@
+[submodule "MCDI500/S2/Material_Didactico_Semana2"]
+	path = MCDI500/S2/Material_Didactico_Semana2
+	url = https://github.com/magistercienciadatos/Material_Didactico_Semana2.git
+[submodule "MCDI500/S3/Material_Didactico_Semana_3"]
+	path = MCDI500/S3/Material_Didactico_Semana_3
+	url = https://github.com/magistercienciadatos/Material_Didactico_Semana_3.git
+[submodule "MCDI500/lmarena-sumativa1"]
+	path = MCDI500/lmarena-sumativa1
+	url = https://github.com/JoseFredes/lmarena-sumativa1.git
+[submodule "MCDI501/mcdi501-desercion-estudiantil"]
+	path = MCDI501/mcdi501-desercion-estudiantil
+	url = https://github.com/angelo-morales-serrano/mcdi501-desercion-estudiantil.git

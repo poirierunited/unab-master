@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260">
+<rect x="0" y="0" width="760" height="260" fill="#ffffff"/>
+<text x="380.0" y="26.0" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1f2937" text-anchor="middle" font-weight="bold">Cómo leer un boxplot (diagrama de caja)</text>
+<line x1="129.2" y1="120.0" x2="281.0" y2="120.0" stroke="#1f2937" stroke-width="2"/>
+<line x1="446.0" y1="120.0" x2="657.2" y2="120.0" stroke="#1f2937" stroke-width="2"/>
+<line x1="129.2" y1="102.0" x2="129.2" y2="138.0" stroke="#1f2937" stroke-width="2"/>
+<line x1="657.2" y1="102.0" x2="657.2" y2="138.0" stroke="#1f2937" stroke-width="2"/>
+<rect x="281.0" y="85.0" width="165.0" height="70.0" fill="#bfdbfe" fill-opacity="1" stroke="#2563eb"/>
+<line x1="353.6" y1="85.0" x2="353.6" y2="155.0" stroke="#dc2626" stroke-width="3"/>
+<circle cx="69.8" cy="120.0" r="5" fill="#ea580c" fill-opacity="1"/>
+<circle cx="693.5" cy="120.0" r="5" fill="#ea580c" fill-opacity="1"/>
+<text x="129.2" y="70.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">bigote inferior</text>
+<text x="281.0" y="182.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">Q1 (25 %)</text>
+<text x="353.6" y="70.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">mediana (50 %)</text>
+<text x="446.0" y="182.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">Q3 (75 %)</text>
+<text x="657.2" y="70.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">bigote superior</text>
+<text x="693.5" y="150.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="normal">outlier</text>
+<text x="69.8" y="150.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="normal">outlier</text>
+<line x1="281.0" y1="190.0" x2="446.0" y2="190.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="363.5" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="normal">RIC = Q3 − Q1 (el 50 % central de los datos)</text>
+<text x="380.0" y="252.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">Outlier (valor atípico): más allá de Q1 − 1,5·RIC o de Q3 + 1,5·RIC</text>
+</svg>

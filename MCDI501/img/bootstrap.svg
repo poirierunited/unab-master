@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400">
+<rect x="0" y="0" width="780" height="400" fill="#ffffff"/>
+<text x="390.0" y="26.0" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1f2937" text-anchor="middle" font-weight="bold">Distribución bootstrap de la media (10.000 remuestras)</text>
+<rect x="70.0" y="300.0" width="12.2" height="0.0" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="82.7" y="300.0" width="12.2" height="0.0" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="95.4" y="300.0" width="12.2" height="0.0" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="108.1" y="300.0" width="12.2" height="0.0" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="120.8" y="300.0" width="12.2" height="0.0" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="133.5" y="299.7" width="12.2" height="0.3" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="146.2" y="300.0" width="12.2" height="0.0" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="158.8" y="299.4" width="12.2" height="0.6" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="171.5" y="299.4" width="12.2" height="0.6" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="184.2" y="298.1" width="12.2" height="1.9" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="196.9" y="296.6" width="12.2" height="3.4" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="209.6" y="294.1" width="12.2" height="5.9" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="222.3" y="290.3" width="12.2" height="9.7" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="235.0" y="280.6" width="12.2" height="19.4" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="247.7" y="270.6" width="12.2" height="29.4" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="260.4" y="252.5" width="12.2" height="47.5" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="273.1" y="243.8" width="12.2" height="56.2" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="285.8" y="216.6" width="12.2" height="83.4" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="298.5" y="197.2" width="12.2" height="102.8" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="311.2" y="186.6" width="12.2" height="113.4" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="323.8" y="153.1" width="12.2" height="146.9" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="336.5" y="147.2" width="12.2" height="152.8" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="349.2" y="118.1" width="12.2" height="181.9" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="361.9" y="116.2" width="12.2" height="183.8" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="374.6" y="113.1" width="12.2" height="186.9" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="387.3" y="85.3" width="12.2" height="214.7" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="400.0" y="101.2" width="12.2" height="198.8" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="412.7" y="111.6" width="12.2" height="188.4" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="425.4" y="130.0" width="12.2" height="170.0" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="438.1" y="145.0" width="12.2" height="155.0" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="450.8" y="147.2" width="12.2" height="152.8" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="463.5" y="177.2" width="12.2" height="122.8" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="476.2" y="196.9" width="12.2" height="103.1" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="488.8" y="209.7" width="12.2" height="90.3" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="501.5" y="210.9" width="12.2" height="89.1" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="514.2" y="234.1" width="12.2" height="65.9" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="526.9" y="250.6" width="12.2" height="49.4" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="539.6" y="250.0" width="12.2" height="50.0" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="552.3" y="262.8" width="12.2" height="37.2" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="565.0" y="267.2" width="12.2" height="32.8" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="577.7" y="280.9" width="12.2" height="19.1" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="590.4" y="283.4" width="12.2" height="16.6" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="603.1" y="289.4" width="12.2" height="10.6" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="615.8" y="291.6" width="12.2" height="8.4" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="628.5" y="293.8" width="12.2" height="6.2" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="641.2" y="294.7" width="12.2" height="5.3" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="653.8" y="296.6" width="12.2" height="3.4" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="666.5" y="296.2" width="12.2" height="3.8" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="679.2" y="299.7" width="12.2" height="0.3" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="691.9" y="298.4" width="12.2" height="1.6" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="704.6" y="299.1" width="12.2" height="0.9" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<rect x="717.3" y="299.1" width="12.2" height="0.9" fill="#2563eb" fill-opacity="0.75" stroke="none"/>
+<line x1="70.0" y1="300.0" x2="730.0" y2="300.0" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="120.8" y1="300.0" x2="120.8" y2="305.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="120.8" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">10</text>
+<line x1="247.7" y1="300.0" x2="247.7" y2="305.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="247.7" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">15</text>
+<line x1="374.6" y1="300.0" x2="374.6" y2="305.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="374.6" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">20</text>
+<line x1="501.5" y1="300.0" x2="501.5" y2="305.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="501.5" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">25</text>
+<line x1="628.5" y1="300.0" x2="628.5" y2="305.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="628.5" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2937" text-anchor="middle" font-weight="normal">30</text>
+<text x="400.0" y="338.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">Media calculada en cada remuestra</text>
+<line x1="262.3" y1="300.0" x2="262.3" y2="73.4" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+<text x="262.3" y="76.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold">P2,5 = 15,6</text>
+<line x1="577.4" y1="300.0" x2="577.4" y2="73.4" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+<text x="577.4" y="76.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold">P97,5 = 28,0</text>
+<line x1="406.1" y1="300.0" x2="406.1" y2="73.4" stroke="#16a34a" stroke-width="2.5"/>
+<text x="406.1" y="62.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16a34a" text-anchor="middle" font-weight="bold">media original = 21,2</text>
+<text x="390.0" y="372.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">IC 95 % percentil = [percentil 2,5 ; percentil 97,5] de las 10.000 medias</text>
+<text x="390.0" y="390.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal">(muestra original asimétrica de n = 40: la distribución bootstrap queda levemente sesgada a la derecha)</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="400" viewBox="0 0 620 400">
+<rect x="0" y="0" width="620" height="400" fill="#ffffff"/>
+<text x="310.0" y="26.0" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1f2937" text-anchor="middle" font-weight="bold">Matriz de confusión (clase positiva = deserta)</text>
+<rect x="200.0" y="90.0" width="170.0" height="120.0" fill="#bbf7d0" fill-opacity="1" stroke="#1f2937"/>
+<text x="285.0" y="130.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold">VP</text>
+<text x="285.0" y="154.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">Verdadero Positivo</text>
+<text x="285.0" y="174.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#374151" text-anchor="middle" font-weight="normal">predijo deserta</text>
+<text x="285.0" y="188.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#374151" text-anchor="middle" font-weight="normal">y SÍ desertó</text>
+<rect x="370.0" y="90.0" width="170.0" height="120.0" fill="#fecaca" fill-opacity="1" stroke="#1f2937"/>
+<text x="455.0" y="130.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold">FN</text>
+<text x="455.0" y="154.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">Falso Negativo</text>
+<text x="455.0" y="174.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#374151" text-anchor="middle" font-weight="normal">predijo NO deserta</text>
+<text x="455.0" y="188.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#374151" text-anchor="middle" font-weight="normal">pero desertó</text>
+<rect x="200.0" y="210.0" width="170.0" height="120.0" fill="#fed7aa" fill-opacity="1" stroke="#1f2937"/>
+<text x="285.0" y="250.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold">FP</text>
+<text x="285.0" y="274.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">Falso Positivo</text>
+<text x="285.0" y="294.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#374151" text-anchor="middle" font-weight="normal">predijo deserta</text>
+<text x="285.0" y="308.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#374151" text-anchor="middle" font-weight="normal">pero NO desertó</text>
+<rect x="370.0" y="210.0" width="170.0" height="120.0" fill="#bbf7d0" fill-opacity="1" stroke="#1f2937"/>
+<text x="455.0" y="250.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold">VN</text>
+<text x="455.0" y="274.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">Verdadero Negativo</text>
+<text x="455.0" y="294.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#374151" text-anchor="middle" font-weight="normal">predijo NO deserta</text>
+<text x="455.0" y="308.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#374151" text-anchor="middle" font-weight="normal">y NO desertó</text>
+<text x="370.0" y="70.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">PREDICCIÓN DEL MODELO</text>
+<text x="285.0" y="86.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">Deserta (1)</text>
+<text x="455.0" y="86.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">No deserta (0)</text>
+<text x="120.0" y="210.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold" transform="rotate(-90 120.0 210.0)">REALIDAD</text>
+<text x="190.0" y="150.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">Desertó (1)</text>
+<text x="190.0" y="270.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">No desertó (0)</text>
+<text x="310.0" y="360.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">Recall = VP / (VP + FN)   ·   Precision = VP / (VP + FP)</text>
+<text x="310.0" y="382.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">Accuracy = (VP + VN) / total</text>
+</svg>
