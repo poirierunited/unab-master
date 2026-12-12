@@ -9,7 +9,7 @@ Repositorio personal con el material, apuntes y trabajos del **Magíster en Cien
 <!-- ESTADO:INICIO -->
 ## Estado del programa
 
-_Actualizado automáticamente el 10 dic 2026. Fechas: calendario oficial de la cohorte 2026-3, que puede cambiar._
+_Actualizado automáticamente el 12 dic 2026. Fechas: calendario oficial de la cohorte 2026-3, que puede cambiar._
 
 `██░░░░░░░░░░░░░░░░░░` **2 de 20** actividades terminadas (10 %)
 
@@ -21,7 +21,7 @@ _Actualizado automáticamente el 10 dic 2026. Fechas: calendario oficial de la c
 
 | Código | Asignatura | Inicio | Término | Días restantes | Carpeta |
 |---|---|---|---|:-:|---|
-| MCDI501 | Estadística Computacional para la Toma de Decisiones | 23 nov 2026 | 13 dic 2026 | 3 | [`MCDI501/`](MCDI501/) |
+| MCDI501 | Estadística Computacional para la Toma de Decisiones | 23 nov 2026 | 13 dic 2026 | 1 | [`MCDI501/`](MCDI501/) |
 
 ### ✅ Terminadas
 
