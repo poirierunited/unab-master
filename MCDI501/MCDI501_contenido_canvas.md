@@ -1,6 +1,6 @@
 # MCDI501 · Estadística computacional para la toma de decisiones
 
-> **Guía de estudio completa del curso.** Está hecha a partir del contenido de Canvas (exportado el 2026-12-08), los apuntes, los tutoriales y las plantillas del profesor, **y del trabajo real de tu grupo** (Formativa 1, Sumativa 1 y Sumativa 2 del repositorio `mcdi501-desercion-estudiantil/`). Está pensada para leerse **una sola vez, de principio a fin**, sin saber estadística previa: primero la teoría (Partes I–III) y luego cómo se aplicó en tu proyecto (Parte IV).
+> **Guía de estudio completa del curso.** Está hecha a partir del contenido de Canvas (exportado el 2026-12-08), los apuntes, los tutoriales y las plantillas del profesor, **y del trabajo real de tu grupo** (Formativa 1, Sumativa 1, Sumativa 2 y Sumativa 3 del repositorio `mcdi501-desercion-estudiantil/`). La Sumativa 3 se agregó el 13 de diciembre en la sección [IV.5](#iv5-sumativa-3-modelamiento-predictivo-integrado-lo-que-hicimos); su versión para imprimir es `MCDI501_guia_estudio_S3.tex`. Está pensada para leerse **una sola vez, de principio a fin**, sin saber estadística previa: primero la teoría (Partes I–III) y luego cómo se aplicó en tu proyecto (Parte IV).
 >
 > - Los gráficos están en la carpeta [`img/`](img/). Los diagramas usan **Mermaid** y las fórmulas usan LaTeX (`$...$`). Ambos se ven bien en GitHub, en VS Code (con la vista previa de Markdown y la extensión *Markdown Preview Mermaid Support*) y en Obsidian.
 > - Cuando veas **🎯 En tu proyecto**, es la conexión del concepto con el proyecto de deserción estudiantil de tu grupo.
@@ -174,6 +174,12 @@ Vuelve aquí cada vez que aparezca una palabra que no conoces.
 | **Intervalo de predicción** | Rango donde caerá un **caso o grupo nuevo**. Es más ancho que el IC del promedio | Cohorte de 400: entre 34 % y 44 % |
 | **Media recortada** | Promedio después de quitar el x % más alto y más bajo. Es robusta a outliers | Edad: 23,46 → 21,74 (al 10 %) |
 | **Regularización** | Multa al tamaño de los coeficientes para estabilizar modelos con variables redundantes | Ridge, Lasso |
+| **AIC / BIC** | Criterios para comparar modelos: premian el ajuste y castigan cada variable. Menor es mejor; el BIC castiga más | M2 (AIC) tiene 13 variables, M3 (BIC) tiene 7 |
+| **VIF** | Cuánto se infla la varianza de un coeficiente por su correlación con las otras variables. Sobre 5 es problema | Aprobadas de ambos semestres: hasta 8,7 |
+| **AUC** | Probabilidad de que el modelo dé más riesgo a un desertor que a un titulado elegidos al azar | Modelo final: 0,940 |
+| **Recall** | De los que realmente abandonan, qué % detecta el modelo | Modelo final: 86,6 % |
+| **Ponderación de clases** | Dar más peso a la clase menos frecuente al ajustar el modelo | 1,28 para el abandono |
+| **Fuga de información** | Usar datos del test al entrenar; infla el desempeño | Los imputadores se ajustan solo con el train |
 
 **Notación que verás en todos lados:**
 
@@ -2121,6 +2127,160 @@ flowchart LR
 **Narrativa sugerida para el informe final y el video** (la rúbrica premia que se vea la progresión):
 
 > *"En la **S1** describimos que el 39,1 % de los estudiantes con desenlace conocido abandona y que el abandono se asocia sobre todo al avance académico del primer semestre y al estado de pago. En la **S2** validamos esos resultados: los IC y las pruebas resisten el bootstrap y la permutación, tres de cinco correlaciones son robustas, y una cohorte de 400 estudiantes puede tener entre 34 % y 44 % de abandono solo por azar. También detectamos los problemas que hay que tratar: la nota 0 como 'sin nota', la colinealidad entre semestres y el riesgo de un sesgo MNAR. En la **S3** usamos esos hallazgos para imputar, elegir predictores y construir un modelo logístico cuya estabilidad verificamos con bootstrap…"*
+
+## IV.5 Sumativa 3: modelamiento predictivo integrado (lo que hicimos)
+
+> Esta sección resume el trabajo de la S3 que quedó en `sumativa-3/` del repositorio del grupo (notebook maestro `Sumativa3_Modelamiento_Predictivo.ipynb`, tablas en `resultados/`, informe en `informe/informe_s3.tex` y guion del video). Al final, en [IV.5.6](#iv56-los-términos-nuevos-de-tu-s3-explicados-desde-cero), están explicados **todos los términos nuevos**.
+
+### IV.5.1 El punto de partida: la retroalimentación del profesor a la S2
+
+El profesor (10 dic) pidió siete cosas concretas, y cada una quedó en una sección del notebook:
+
+| Lo que pidió | Qué hicimos | Sección |
+|---|---|---|
+| Partición 70/30 **estratificada** por el abandono | 2.541 estudiantes para entrenar y 1.089 para evaluar, ambos con 39,1 % de abandono | 2 |
+| 3 regresiones logísticas: validada, **stepwise por AIC** y reducida | M1 (3 variables), M2 (13) y M3 por **BIC** (7) | 3 |
+| Cuidar el **VIF** de las aprobadas de ambos semestres | Con las dos, el VIF sube a 6,7 (8,7 con las inscritas); usamos solo las del 1.er semestre | 3 y 6 |
+| Comparar 3 estrategias para los faltantes MCAR | Eliminación, media y regresión, con el error medido contra los valores reales | 1 |
+| **Acotar** la imputación de la nota (R² ≈ 62 % pero predice fuera de 0–20) | Acotada a 0–20 y en **dos partes** (nota 0 si hay 0 aprobadas) | 1 |
+| **Ponderar las clases** (peso ≈ 1,28 para el abandono) | Pesos 1,277 (abandono) y 0,822 (titulados) | 2 |
+| Odds ratios con **bootstrap de coeficientes** | 2.000 remuestras, IC percentil y BCa | 5 |
+
+```mermaid
+flowchart LR
+    A["Base MCAR de la S1<br/>3.630 estudiantes<br/>12 % faltante en 2 variables"] --> B["Parte 1<br/>imputación<br/>eliminación · media · regresión"]
+    B --> C["Partición 70/30<br/>estratificada<br/>pesos de clase"]
+    C --> D["M1 validado<br/>M2 stepwise AIC<br/>M3 reducido BIC"]
+    D --> E["Desempeño en test<br/>ROC/AUC con IC<br/>→ eligen M3"]
+    E --> F["Bootstrap de β y OR<br/>VIF · Box-Tidwell<br/>Cook · residuos"]
+    F --> G["Parte 3<br/>modelo final × 3 datasets<br/>+ escenario MNAR"]
+```
+
+### IV.5.2 Parte 1: datos faltantes
+
+**Resumen de la S1 y S2.** 436 faltantes (12,0 %) en el puntaje de admisión y otros 436 en la nota del 1.er semestre. 822 estudiantes (22,6 %) tienen al menos uno. La S2 no encontró relación entre faltar y abandonar (permutación con p = 0,64 y p = 0,46), coherente con MCAR.
+
+**Imputación por regresión.**
+
+| Variable | Predictores | R² | Error frente a la verdad (RMSE) | Comentario |
+|---|---|---|---|---|
+| Nota 1.er sem., MCO sin acotar | aprobadas, inscritas, evaluaciones, edad | 0,619 | 3,26 | 9 predicciones fuera de 0–20 |
+| Nota 1.er sem., MCO acotada | igual | 0,619 | 3,15 | se recortan a 0–20 |
+| **Nota 1.er sem., dos partes acotada** ✅ | igual, ajustada solo a notas positivas | 0,163 | **1,08** | nota = 0 ⇔ 0 aprobadas (se cumple en el 100 % de los observados) |
+| **Admisión, MCO acotada** ✅ | nota previa, edad, aprobadas | 0,340 | **12,1** | ninguna predicción fuera de rango |
+
+> 💡 **¿Por qué el modelo de dos partes tiene un R² tan bajo (0,16) y aun así es el mejor?** Porque su R² se calcula solo entre quienes aprobaron algo, donde la nota varía poco. El gran salto de error del MCO viene de las notas 0: el MCO no sabe que "0 aprobadas" significa "sin nota" y les predice valores positivos. La regla lógica las acierta todas.
+
+**Comparación de las tres estrategias:**
+
+| Estrategia | n | DE de la nota | ρ nota–abandono | RMSE nota |
+|---|---|---|---|---|
+| Eliminación | 2.808 | 5,01 | −0,517 | — |
+| Media | 3.630 | **4,70** (se encoge) | **−0,478** (se atenúa) | 5,38 |
+| **Regresión** ✅ | 3.630 | 5,05 | −0,528 | **1,08** |
+| Verdad (base completa) | 3.630 | 5,06 | −0,524 | — |
+
+![Distribución de la nota y la admisión con cada estrategia](img/s3/fig_s3_imputacion.png)
+
+### IV.5.3 Parte 2: los tres modelos logísticos
+
+**Preparación.** Partición 70/30 estratificada (semilla 42); los imputadores y las medias se calculan **solo con el entrenamiento** (para evitar la fuga de información); variables continuas **estandarizadas** (los OR se leen "por cada desviación estándar"); pesos de clase 1,277 y 0,822; regresión logística ponderada con **errores estándar robustos**.
+
+**Candidatas:** todo lo conocido al cerrar el 1.er semestre (18 variables). Se excluyen las aprobadas del 2.º semestre (colinealidad 0,91 y aún no existen al emitir la alerta) y las macroeconómicas (inflación inestable en la S2).
+
+| Modelo | Variables | AIC | AUC test [IC 95 %] | Recall test |
+|---|---|---|---|---|
+| M1 · validado S1 → S2 | aprobadas 1.º, edad, aranceles atrasados | 2.124 | 0,898 [0,877; 0,920] | 0,805 |
+| M2 · stepwise AIC | 13 variables | 1.632 | 0,940 [0,924; 0,956] | 0,878 |
+| **M3 · reducido BIC** ✅ | aprobadas 1.º, inscritas 1.º, aranceles, convalidadas 1.º, becado, deudor, hombre | 1.656 | **0,940 [0,923; 0,955]** | **0,866** |
+
+**¿Por qué M3?** M2 y M3 empatan en AUC (diferencia −0,001, IC [−0,004; 0,003]), pero M3 usa 7 variables en vez de 13 y no tiene colinealidad: en M2 la nota y el indicador "sin nota" tienen VIF de 22,5 y 19,2. Es el principio de **parsimonia**: a igual desempeño, el modelo más simple.
+
+**Odds ratios del modelo final (por DE en las continuas):**
+
+| Variable | OR | IC 95 % | Lectura |
+|---|---|---|---|
+| Aprobadas 1.er sem. | 0,020 | [0,013; 0,030] | Con las inscritas fijas, aprobar más reduce mucho las *odds* de abandonar |
+| Inscritas 1.er sem. | 7,71 | [5,51; 10,78] | Con las aprobadas fijas, inscribir más (y no aprobarlas) las aumenta. Juntas miden la **proporción aprobada** |
+| Aranceles atrasados | 11,58 | [6,79; 19,76] | Asociación muy fuerte; ojo con la **causalidad inversa** |
+| Convalidadas 1.er sem. | 1,73 | [1,42; 2,10] | Más convalidaciones, más riesgo |
+| Becado | 0,47 | [0,34; 0,65] | Menos riesgo |
+| Deudor | 3,03 | [1,94; 4,72] | Más riesgo |
+| Hombre | 1,89 | [1,46; 2,47] | Más riesgo |
+
+![Curvas ROC](img/s3/fig_s3_roc.png)
+
+![Matrices de confusión](img/s3/fig_s3_confusion.png)
+
+### IV.5.4 Estabilidad y diagnóstico del modelo final
+
+- **Bootstrap de coeficientes (B = 2.000):** los 8 parámetros son **estables**. El signo de cada predictor se mantiene en el 100 % de las remuestras, ningún IC de un OR incluye el 1 y los IC BCa miden entre 0,96 y 1,04 veces los tradicionales.
+- **VIF:** todos menores que 5 (máximo 4,2).
+- **Box-Tidwell:** linealidad en el logit para aprobadas y convalidadas; **no** para las inscritas (p = 0,007), cuyo efecto se aplana en valores altos.
+- **Cook:** máximo 0,023 (lejos de 1). Sin las 10 observaciones más influyentes, los OR cambian a lo más un 16 %.
+- **Calibración:** los pesos de clase **inflan** la probabilidad (43,5 % predicha frente a 39,2 % real). Se corrige restando ln(1,277/0,822) ≈ 0,44 al logit; el AUC y el orden de los estudiantes no cambian.
+
+![Odds ratios con IC tradicional y BCa, y distribución bootstrap](img/s3/fig_s3_bootstrap_or.png)
+
+![Diagnóstico: residuos de devianza, residuos agrupados y distancia de Cook](img/s3/fig_s3_diagnostico.png)
+
+### IV.5.5 Parte 3: ¿cambia algo la estrategia de imputación?
+
+| Modelo | Eliminación | Media | Regresión |
+|---|---|---|---|
+| M3 final: AUC test | 0,935 | 0,940 | 0,940 |
+| M2 (usa la nota): OR de la nota | 0,56 | **0,83 (p = 0,26)** | 0,58 |
+| Alerta del docente (usa admisión): OR de admisión | 0,79 | 0,78 | 0,79 |
+
+- **El modelo final no usa variables imputadas**, así que media y regresión dan el mismo modelo; la eliminación entrena con un 23 % menos de estudiantes.
+- **Donde la variable imputada sí entra**, la media produce **sesgo de atenuación**: el OR de la nota se acerca a 1 y deja de ser significativo.
+- **Si los faltantes fueran MNAR** (faltan más las notas bajas): la eliminación y la media sesgan la nota media en +1,24 puntos; la regresión en dos partes, en +0,01.
+
+> 🎯 **En tu proyecto:** la conclusión para el informe es "la estrategia de imputación casi no cambia el modelo final porque sus predictores no tienen faltantes, pero la imputación por la media sesga los modelos que sí usan la nota; recomendamos la regresión acotada estimada solo con el entrenamiento".
+
+### IV.5.6 Los términos nuevos de tu S3, explicados desde cero
+
+| Término | Qué es, en simple | En tu S3 |
+|---|---|---|
+| **Partición estratificada** | Dividir los datos en entrenamiento y prueba manteniendo la misma proporción de cada clase en ambos | 39,1 % de abandono en train y en test |
+| **Fuga de información (data leakage)** | Usar, al entrenar, información que proviene del conjunto de prueba. Infla artificialmente el desempeño | Las medias y los imputadores se calculan solo con el train |
+| **Estandarizar** | Restar la media y dividir por la DE, para que cada variable quede en "unidades de desviación estándar" | El OR de las aprobadas es "por cada 3,2 asignaturas más" |
+| **Ponderación de clases** | Dar más peso a la clase menos frecuente para que el modelo no la ignore. Peso = n / (2 · n de la clase) | 1,277 al abandono y 0,822 a los titulados |
+| **Regresión logística ponderada** | La misma regresión logística, pero cada observación cuenta según su peso al estimar los β | `sm.GLM(..., family=Binomial(), var_weights=w)` |
+| **Errores estándar robustos (sándwich, HC0)** | Errores estándar que no dependen de que el modelo de varianza sea exacto. Son los adecuados cuando hay pesos | Los IC "tradicionales" de los OR |
+| **Logit y odds** | Odds = p / (1 − p). Logit = ln(odds). La regresión logística es lineal en el logit | Odds 1 = 50 % de probabilidad |
+| **AIC (criterio de información de Akaike)** | −2·log-verosimilitud + 2·k. Premia el ajuste y castiga cada parámetro. Menor es mejor | M2: 1.632 |
+| **BIC (criterio bayesiano)** | Igual que el AIC, pero castiga cada parámetro con ln(n) en vez de 2. Con n = 2.541, castiga casi 4 veces más, así que elige modelos más chicos | M3: 7 variables |
+| **Stepwise bidireccional** | Selección automática: en cada paso prueba agregar o quitar una variable y se queda con el cambio que más baja el criterio. Se detiene cuando ningún cambio mejora | 13 pasos con AIC, 7 con BIC |
+| **Parsimonia** | A igual desempeño, preferir el modelo más simple | M3 en vez de M2 |
+| **Pseudo-R² de McFadden** | 1 − log-verosimilitud del modelo / log-verosimilitud del modelo sin variables. No es un % de varianza explicada; 0,2–0,4 ya es buen ajuste | M1: 0,40 · M3: 0,53 |
+| **VIF (factor de inflación de la varianza)** | Cuánto se infla la varianza de un β por la correlación con las otras variables. VIF = 1/(1 − R²ⱼ). Sobre 5–10 es problema | Máximo 4,2 en M3; 22,5 en M2 |
+| **Box-Tidwell** | Prueba de linealidad en el logit: agrega x·ln(x) al modelo; si su coeficiente es significativo, la relación no es lineal | Inscritas, p = 0,007 |
+| **Distancia de Cook** | Cuánto cambian todos los β al quitar una observación. Umbral clásico 1; umbral exigente 4/n | Máximo 0,023 |
+| **Residuo de devianza** | La contribución de cada observación a la falta de ajuste, con signo. En respuestas 0/1 siempre forma dos "bandas" | Figura de diagnóstico |
+| **Residuos agrupados** | Se agrupan los estudiantes por su probabilidad predicha y se compara el promedio real con el predicho. Si caen dentro de ±2 EE, el modelo está bien calibrado | 18 de 20 grupos dentro tras corregir los pesos |
+| **Calibración** | Que las probabilidades predichas coincidan con las frecuencias reales | Predicha 43,5 % → corregida 39,1 % |
+| **Separación (casi) completa** | Cuando una combinación de variables predice casi perfectamente la clase, los β se disparan y se vuelven muy sensibles a pocos casos | Al quitar 25 influyentes los OR cambian mucho |
+| **Matriz de confusión** | Tabla de 2×2 con verdaderos y falsos positivos y negativos | Train y test de los 3 modelos |
+| **Accuracy (exactitud)** | % de predicciones correctas | M3: 0,878 |
+| **Precision (precisión)** | De los que el modelo marca como "abandono", qué % realmente abandona | M3: 0,829 |
+| **Recall (sensibilidad)** | De los que realmente abandonan, qué % detecta el modelo. Es la métrica clave en una alerta temprana | M3: 0,866 |
+| **F1-score** | Media armónica de precisión y recall | M3: 0,847 |
+| **Umbral de clasificación** | La probabilidad a partir de la cual se dice "abandona". Por defecto 0,5; se puede mover según cuántas alertas se pueden atender | 0,5 sobre el modelo ponderado |
+| **Curva ROC** | Gráfico de la tasa de verdaderos positivos (recall) contra la de falsos positivos para todos los umbrales posibles | Figura ROC |
+| **AUC** | Área bajo la curva ROC: probabilidad de que el modelo le asigne más riesgo a un desertor que a un titulado elegidos al azar. 0,5 = azar, 1 = perfecto | 0,940 |
+| **IC bootstrap del AUC** | Se remuestrea el conjunto de test 2.000 veces y se calcula el AUC en cada una | [0,923; 0,955] |
+| **Comparación pareada** | Se usan **las mismas** remuestras para dos modelos y se mira la distribución de la diferencia; si su IC incluye 0, empatan | M3 − M2: [−0,004; 0,003] |
+| **Validación cruzada estratificada (k = 5)** | Dividir el train en 5 partes con la misma proporción de clases, entrenar con 4 y evaluar con 1, cinco veces | AUC 0,925 ± 0,013 |
+| **Bootstrap de coeficientes** | Remuestrear las filas del train, reajustar el modelo y guardar los β, miles de veces. Da IC sin suponer normalidad | 2.000 remuestras |
+| **Parámetro inestable** | En esta S3: IC bootstrap que incluye 0, signo que cambia en más del 5 % de las remuestras o IC bootstrap más de un 20 % más ancho que el tradicional | Ninguno |
+| **IRLS** | Mínimos cuadrados ponderados iterativos: el algoritmo con que se ajusta una regresión logística. Lo usamos a mano para que el bootstrap fuera rápido | Coincide con statsmodels |
+| **Imputación acotada** | Recortar las predicciones de la imputación al rango válido de la variable | Nota en 0–20 |
+| **Regresión en dos partes** | Un modelo para "¿es cero?" y otro para el valor cuando no es cero | Nota 0 si hay 0 aprobadas |
+| **Breusch-Pagan** | Prueba de heterocedasticidad: ¿la varianza de los residuos cambia con los predictores? | p < 0,001 en ambos imputadores |
+| **RMSE** | Raíz del error cuadrático medio: el error típico de una predicción, en las unidades de la variable | Nota: 1,08 puntos |
+| **Sesgo de atenuación** | Cuando los valores imputados son poco variables (como la media), la relación con otras variables se debilita y los coeficientes se acercan a 0 (OR hacia 1) | OR de la nota 0,83 con la media |
+| **Causalidad inversa** | Cuando el "efecto" puede ser la causa: quien ya decidió abandonar deja de pagar | Aranceles atrasados |
 
 ---
 # PARTE V · Las evaluaciones explicadas
