@@ -9,19 +9,19 @@ Repositorio personal con el material, apuntes y trabajos del **Magíster en Cien
 <!-- ESTADO:INICIO -->
 ## Estado del programa
 
-_Actualizado automáticamente el 13 dic 2026. Fechas: calendario oficial de la cohorte 2026-3, que puede cambiar._
+_Actualizado automáticamente el 15 dic 2026. Fechas: calendario oficial de la cohorte 2026-3, que puede cambiar._
 
-`██░░░░░░░░░░░░░░░░░░` **2 de 20** actividades terminadas (10 %)
+`███░░░░░░░░░░░░░░░░░` **3 de 20** actividades terminadas (15 %)
 
 | ✅ Terminadas | 🟡 En curso | ⏳ Pendientes | Fin del programa |
 |:-:|:-:|:-:|:-:|
-| 2 | 1 | 17 | 28 may 2028 |
+| 3 | 1 | 16 | 28 may 2028 |
 
 ### 🟡 En curso
 
 | Código | Asignatura | Inicio | Término | Días restantes | Carpeta |
 |---|---|---|---|:-:|---|
-| MCDI501 | Estadística Computacional para la Toma de Decisiones | 23 nov 2026 | 13 dic 2026 | 0 | [`MCDI501/`](MCDI501/) |
+| MCDI502 | Gestión de Datos y Tecnologías Big Data | 14 dic 2026 | 17 ene 2027 | 33 | — |
 
 ### ✅ Terminadas
 
@@ -29,12 +29,12 @@ _Actualizado automáticamente el 13 dic 2026. Fechas: calendario oficial de la c
 |---|---|:-:|---|---|---|
 | UNI | Actividades unitarias (semana de inducción) | 1 | 26 oct 2026 | 1 nov 2026 | — |
 | MCDI500 | Programación para la Ciencia de Datos | 3 | 2 nov 2026 | 22 nov 2026 | [`MCDI500/`](MCDI500/) |
+| MCDI501 | Estadística Computacional para la Toma de Decisiones | 3 | 23 nov 2026 | 13 dic 2026 | [`MCDI501/`](MCDI501/) |
 
 ### ⏳ Próximas
 
 | Código | Asignatura | Semanas | Inicio | Término | Nota |
 |---|---|:-:|---|---|---|
-| MCDI502 | Gestión de Datos y Tecnologías Big Data | 3 | 14 dic 2026 | 17 ene 2027 | Incluye receso Navidad/Año Nuevo (2 semanas) |
 | MCDI503 | Exploración Inteligente de Datos | 3 | 15 mar 2027 | 11 abr 2027 | Después del receso de febrero; incluye receso Semana Santa |
 | MCDI504 | Machine Learning I | 4 | 12 abr 2027 | 9 may 2027 |  |
 | MCDI505 | Análisis de Series de Tiempo | 4 | 10 may 2027 | 6 jun 2027 |  |
