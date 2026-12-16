@@ -1,0 +1,614 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{spanish}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{DejaVu Serif}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\usepackage[most]{tcolorbox}
+\definecolor{azulidea}{RGB}{38,92,150}
+\renewenvironment{quote}{\begin{tcolorbox}[colback=azulidea!6,colframe=azulidea,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,breakable]}{\end{tcolorbox}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\footnotesize MCDI501 · Guía de estudio · Anexo Sumativa 3}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setkeys{Gin}{width=0.95\linewidth}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MCDI501 �� Gu��a de estudio �� Anexo Sumativa 3},
+  pdflang={es},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\footnotesize MAGÍSTER EN CIENCIA DE DATOS E INTELIGENCIA ARTIFICIAL · UNAB}\\[2.5cm]
+{\Huge\bfseries MCDI501}\\[0.4cm]
+{\Large Estadística computacional para la toma de decisiones}\\[0.8cm]
+{\large Guía de estudio · Anexo de la Sumativa 3}\\[0.3cm]
+{\normalsize Lo que hicimos en el modelamiento predictivo y los términos nuevos, explicados desde cero}\\[2cm]
+\begin{tabular}{ll}
+\textbf{Estudiante} & Alejandro Poirier\\
+\textbf{Grupo 6} & V. Carvajal · J. Fredes · A. Morales · A. Poirier\\
+\textbf{Docente} & Jean Paul Maidana González\\
+\textbf{Versión} & 13 de diciembre de 2026 (tras la Sumativa 3)\\
+\end{tabular}\\[1.5cm]
+\begin{minipage}{0.85\linewidth}\small
+Este anexo continúa la guía de estudio del 8 de diciembre (versión tras la Sumativa 2). Corresponde a la sección IV.5 de \texttt{MCDI501\_contenido\_canvas.md}, donde también se agregaron seis términos al glosario esencial.
+\end{minipage}
+\end{titlepage}
+\tableofcontents
+\clearpage
+
+\hypertarget{iv.5-sumativa-3-modelamiento-predictivo-integrado}{%
+\section{IV.5 Sumativa 3: modelamiento predictivo
+integrado}\label{iv.5-sumativa-3-modelamiento-predictivo-integrado}}
+
+\begin{quote}
+Esta sección resume el trabajo de la S3 que quedó en
+\texttt{sumativa-3/} del repositorio del grupo (notebook maestro
+\texttt{Sumativa3\_Modelamiento\_Predictivo.ipynb}, tablas en
+\texttt{resultados/}, informe en \texttt{informe/informe\_s3.tex} y
+guion del video). Al final, en la sección IV.5.6, están explicados
+\textbf{todos los términos nuevos}.
+\end{quote}
+
+\hypertarget{iv.5.1-el-punto-de-partida-la-retroalimentaciuxf3n-del-profesor-a-la-s2}{%
+\subsection{IV.5.1 El punto de partida: la retroalimentación del
+profesor a la
+S2}\label{iv.5.1-el-punto-de-partida-la-retroalimentaciuxf3n-del-profesor-a-la-s2}}
+
+El profesor (10 dic) pidió siete cosas concretas, y cada una quedó en
+una sección del notebook:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Lo que pidió
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué hicimos
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sección
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Partición 70/30 \textbf{estratificada} por el abandono & 2.541
+estudiantes para entrenar y 1.089 para evaluar, ambos con 39,1 \% de
+abandono & 2 \\
+3 regresiones logísticas: validada, \textbf{stepwise por AIC} y reducida
+& M1 (3 variables), M2 (13) y M3 por \textbf{BIC} (7) & 3 \\
+Cuidar el \textbf{VIF} de las aprobadas de ambos semestres & Con las
+dos, el VIF sube a 6,7 (8,7 con las inscritas); usamos solo las del 1.er
+semestre & 3 y 6 \\
+Comparar 3 estrategias para los faltantes MCAR & Eliminación, media y
+regresión, con el error medido contra los valores reales & 1 \\
+\textbf{Acotar} la imputación de la nota (R² ≈ 62 \% pero predice fuera
+de 0--20) & Acotada a 0--20 y en \textbf{dos partes} (nota 0 si hay 0
+aprobadas) & 1 \\
+\textbf{Ponderar las clases} (peso ≈ 1,28 para el abandono) & Pesos
+1,277 (abandono) y 0,822 (titulados) & 2 \\
+Odds ratios con \textbf{bootstrap de coeficientes} & 2.000 remuestras,
+IC percentil y BCa & 5 \\
+\end{longtable}
+
+\textbf{El recorrido de la S3, paso a paso:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Base MCAR de la S1: 3.630 estudiantes, 12 \% faltante en dos
+  variables.
+\item
+  Parte 1: imputación por eliminación, media y regresión.
+\item
+  Partición 70/30 estratificada y pesos de clase.
+\item
+  Tres modelos: M1 validado, M2 stepwise por AIC y M3 reducido por BIC.
+\item
+  Desempeño en test con ROC/AUC e IC; se elige M3.
+\item
+  Bootstrap de β y OR; VIF, Box-Tidwell, Cook y residuos.
+\item
+  Parte 3: el modelo final con los tres datasets y un escenario MNAR.
+\end{enumerate}
+
+\hypertarget{iv.5.2-parte-1-datos-faltantes}{%
+\subsection{IV.5.2 Parte 1: datos
+faltantes}\label{iv.5.2-parte-1-datos-faltantes}}
+
+\textbf{Resumen de la S1 y S2.} 436 faltantes (12,0 \%) en el puntaje de
+admisión y otros 436 en la nota del 1.er semestre. 822 estudiantes (22,6
+\%) tienen al menos uno. La S2 no encontró relación entre faltar y
+abandonar (permutación con p = 0,64 y p = 0,46), coherente con MCAR.
+
+\textbf{Imputación por regresión.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Predictores
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+R²
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Error frente a la verdad (RMSE)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Comentario
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nota 1.er sem., MCO sin acotar & aprobadas, inscritas, evaluaciones,
+edad & 0,619 & 3,26 & 9 predicciones fuera de 0--20 \\
+Nota 1.er sem., MCO acotada & igual & 0,619 & 3,15 & se recortan a
+0--20 \\
+\textbf{Nota 1.er sem., dos partes acotada} (elegida) & igual, ajustada
+solo a notas positivas & 0,163 & \textbf{1,08} & nota = 0 ⇔ 0 aprobadas
+(se cumple en el 100 \% de los observados) \\
+\textbf{Admisión, MCO acotada} (elegida) & nota previa, edad, aprobadas
+& 0,340 & \textbf{12,1} & ninguna predicción fuera de rango \\
+\end{longtable}
+
+\begin{quote}
+\textbf{Idea: ¿Por qué el modelo de dos partes tiene un R² tan bajo
+(0,16) y aun así es el mejor?} Porque su R² se calcula solo entre
+quienes aprobaron algo, donde la nota varía poco. El gran salto de error
+del MCO viene de las notas 0: el MCO no sabe que ``0 aprobadas''
+significa ``sin nota'' y les predice valores positivos. La regla lógica
+las acierta todas.
+\end{quote}
+
+\textbf{Comparación de las tres estrategias:}
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Estrategia & n & DE de la nota & ρ nota--abandono & RMSE nota \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Eliminación & 2.808 & 5,01 & −0,517 & --- \\
+Media & 3.630 & \textbf{4,70} (se encoge) & \textbf{−0,478} (se atenúa)
+& 5,38 \\
+\textbf{Regresión} (elegida) & 3.630 & 5,05 & −0,528 & \textbf{1,08} \\
+Verdad (base completa) & 3.630 & 5,06 & −0,524 & --- \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics{img/s3/fig_s3_imputacion.png}
+\caption{Distribución de la nota y la admisión con cada estrategia}
+\end{figure}
+
+\hypertarget{iv.5.3-parte-2-los-tres-modelos-loguxedsticos}{%
+\subsection{IV.5.3 Parte 2: los tres modelos
+logísticos}\label{iv.5.3-parte-2-los-tres-modelos-loguxedsticos}}
+
+\textbf{Preparación.} Partición 70/30 estratificada (semilla 42); los
+imputadores y las medias se calculan \textbf{solo con el entrenamiento}
+(para evitar la fuga de información); variables continuas
+\textbf{estandarizadas} (los OR se leen ``por cada desviación
+estándar''); pesos de clase 1,277 y 0,822; regresión logística ponderada
+con \textbf{errores estándar robustos}.
+
+\textbf{Candidatas:} todo lo conocido al cerrar el 1.er semestre (18
+variables). Se excluyen las aprobadas del 2.º semestre (colinealidad
+0,91 y aún no existen al emitir la alerta) y las macroeconómicas
+(inflación inestable en la S2).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Modelo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variables
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AIC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC test {[}IC 95 \%{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recall test
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+M1 · validado S1 → S2 & aprobadas 1.º, edad, aranceles atrasados & 2.124
+& 0,898 {[}0,877; 0,920{]} & 0,805 \\
+M2 · stepwise AIC & 13 variables & 1.632 & 0,940 {[}0,924; 0,956{]} &
+0,878 \\
+\textbf{M3 · reducido BIC} (elegida) & aprobadas 1.º, inscritas 1.º,
+aranceles, convalidadas 1.º, becado, deudor, hombre & 1.656 &
+\textbf{0,940 {[}0,923; 0,955{]}} & \textbf{0,866} \\
+\end{longtable}
+
+\textbf{¿Por qué M3?} M2 y M3 empatan en AUC (diferencia −0,001, IC
+{[}−0,004; 0,003{]}), pero M3 usa 7 variables en vez de 13 y no tiene
+colinealidad: en M2 la nota y el indicador ``sin nota'' tienen VIF de
+22,5 y 19,2. Es el principio de \textbf{parsimonia}: a igual desempeño,
+el modelo más simple.
+
+\textbf{Odds ratios del modelo final (por DE en las continuas):}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+OR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+IC 95 \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lectura
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Aprobadas 1.er sem. & 0,020 & {[}0,013; 0,030{]} & Con las inscritas
+fijas, aprobar más reduce mucho las \emph{odds} de abandonar \\
+Inscritas 1.er sem. & 7,71 & {[}5,51; 10,78{]} & Con las aprobadas
+fijas, inscribir más (y no aprobarlas) las aumenta. Juntas miden la
+\textbf{proporción aprobada} \\
+Aranceles atrasados & 11,58 & {[}6,79; 19,76{]} & Asociación muy fuerte;
+ojo con la \textbf{causalidad inversa} \\
+Convalidadas 1.er sem. & 1,73 & {[}1,42; 2,10{]} & Más convalidaciones,
+más riesgo \\
+Becado & 0,47 & {[}0,34; 0,65{]} & Menos riesgo \\
+Deudor & 3,03 & {[}1,94; 4,72{]} & Más riesgo \\
+Hombre & 1,89 & {[}1,46; 2,47{]} & Más riesgo \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics{img/s3/fig_s3_roc.png}
+\caption{Curvas ROC}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{img/s3/fig_s3_confusion.png}
+\caption{Matrices de confusión}
+\end{figure}
+
+\hypertarget{iv.5.4-estabilidad-y-diagnuxf3stico-del-modelo-final}{%
+\subsection{IV.5.4 Estabilidad y diagnóstico del modelo
+final}\label{iv.5.4-estabilidad-y-diagnuxf3stico-del-modelo-final}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Bootstrap de coeficientes (B = 2.000):} los 8 parámetros son
+  \textbf{estables}. El signo de cada predictor se mantiene en el 100 \%
+  de las remuestras, ningún IC de un OR incluye el 1 y los IC BCa miden
+  entre 0,96 y 1,04 veces los tradicionales.
+\item
+  \textbf{VIF:} todos menores que 5 (máximo 4,2).
+\item
+  \textbf{Box-Tidwell:} linealidad en el logit para aprobadas y
+  convalidadas; \textbf{no} para las inscritas (p = 0,007), cuyo efecto
+  se aplana en valores altos.
+\item
+  \textbf{Cook:} máximo 0,023 (lejos de 1). Sin las 10 observaciones más
+  influyentes, los OR cambian a lo más un 16 \%.
+\item
+  \textbf{Calibración:} los pesos de clase \textbf{inflan} la
+  probabilidad (43,5 \% predicha frente a 39,2 \% real). Se corrige
+  restando ln(1,277/0,822) ≈ 0,44 al logit; el AUC y el orden de los
+  estudiantes no cambian.
+\end{itemize}
+
+\begin{figure}
+\centering
+\includegraphics{img/s3/fig_s3_bootstrap_or.png}
+\caption{Odds ratios con IC tradicional y BCa, y distribución bootstrap}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics{img/s3/fig_s3_diagnostico.png}
+\caption{Diagnóstico: residuos de devianza, residuos agrupados y
+distancia de Cook}
+\end{figure}
+
+\hypertarget{iv.5.5-parte-3-cambia-algo-la-estrategia-de-imputaciuxf3n}{%
+\subsection{IV.5.5 Parte 3: ¿cambia algo la estrategia de
+imputación?}\label{iv.5.5-parte-3-cambia-algo-la-estrategia-de-imputaciuxf3n}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Modelo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Eliminación
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Media
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Regresión
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+M3 final: AUC test & 0,935 & 0,940 & 0,940 \\
+M2 (usa la nota): OR de la nota & 0,56 & \textbf{0,83 (p = 0,26)} &
+0,58 \\
+Alerta del docente (usa admisión): OR de admisión & 0,79 & 0,78 &
+0,79 \\
+\end{longtable}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{El modelo final no usa variables imputadas}, así que media y
+  regresión dan el mismo modelo; la eliminación entrena con un 23 \%
+  menos de estudiantes.
+\item
+  \textbf{Donde la variable imputada sí entra}, la media produce
+  \textbf{sesgo de atenuación}: el OR de la nota se acerca a 1 y deja de
+  ser significativo.
+\item
+  \textbf{Si los faltantes fueran MNAR} (faltan más las notas bajas): la
+  eliminación y la media sesgan la nota media en +1,24 puntos; la
+  regresión en dos partes, en +0,01.
+\end{itemize}
+
+\begin{quote}
+\textbf{En tu proyecto:} la conclusión para el informe es ``la
+estrategia de imputación casi no cambia el modelo final porque sus
+predictores no tienen faltantes, pero la imputación por la media sesga
+los modelos que sí usan la nota; recomendamos la regresión acotada
+estimada solo con el entrenamiento''.
+\end{quote}
+
+\hypertarget{iv.5.6-los-tuxe9rminos-nuevos-de-tu-s3-explicados-desde-cero}{%
+\subsection{IV.5.6 Los términos nuevos de tu S3, explicados desde
+cero}\label{iv.5.6-los-tuxe9rminos-nuevos-de-tu-s3-explicados-desde-cero}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Término
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué es, en simple
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+En tu S3
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Partición estratificada} & Dividir los datos en entrenamiento y
+prueba manteniendo la misma proporción de cada clase en ambos & 39,1 \%
+de abandono en train y en test \\
+\textbf{Fuga de información (data leakage)} & Usar, al entrenar,
+información que proviene del conjunto de prueba. Infla artificialmente
+el desempeño & Las medias y los imputadores se calculan solo con el
+train \\
+\textbf{Estandarizar} & Restar la media y dividir por la DE, para que
+cada variable quede en ``unidades de desviación estándar'' & El OR de
+las aprobadas es ``por cada 3,2 asignaturas más'' \\
+\textbf{Ponderación de clases} & Dar más peso a la clase menos frecuente
+para que el modelo no la ignore. Peso = n / (2 · n de la clase) & 1,277
+al abandono y 0,822 a los titulados \\
+\textbf{Regresión logística ponderada} & La misma regresión logística,
+pero cada observación cuenta según su peso al estimar los β &
+\texttt{sm.GLM(...,\ family=Binomial(),\ var\_weights=w)} \\
+\textbf{Errores estándar robustos (sándwich, HC0)} & Errores estándar
+que no dependen de que el modelo de varianza sea exacto. Son los
+adecuados cuando hay pesos & Los IC ``tradicionales'' de los OR \\
+\textbf{Logit y odds} & Odds = p / (1 − p). Logit = ln(odds). La
+regresión logística es lineal en el logit & Odds 1 = 50 \% de
+probabilidad \\
+\textbf{AIC (criterio de información de Akaike)} & −2·log-verosimilitud
++ 2·k. Premia el ajuste y castiga cada parámetro. Menor es mejor & M2:
+1.632 \\
+\textbf{BIC (criterio bayesiano)} & Igual que el AIC, pero castiga cada
+parámetro con ln(n) en vez de 2. Con n = 2.541, castiga casi 4 veces
+más, así que elige modelos más chicos & M3: 7 variables \\
+\textbf{Stepwise bidireccional} & Selección automática: en cada paso
+prueba agregar o quitar una variable y se queda con el cambio que más
+baja el criterio. Se detiene cuando ningún cambio mejora & 13 pasos con
+AIC, 7 con BIC \\
+\textbf{Parsimonia} & A igual desempeño, preferir el modelo más simple &
+M3 en vez de M2 \\
+\textbf{Pseudo-R² de McFadden} & 1 − log-verosimilitud del modelo /
+log-verosimilitud del modelo sin variables. No es un \% de varianza
+explicada; 0,2--0,4 ya es buen ajuste & M1: 0,40 · M3: 0,53 \\
+\textbf{VIF (factor de inflación de la varianza)} & Cuánto se infla la
+varianza de un β por la correlación con las otras variables. VIF = 1/(1
+− R²ⱼ). Sobre 5--10 es problema & Máximo 4,2 en M3; 22,5 en M2 \\
+\textbf{Box-Tidwell} & Prueba de linealidad en el logit: agrega x·ln(x)
+al modelo; si su coeficiente es significativo, la relación no es lineal
+& Inscritas, p = 0,007 \\
+\textbf{Distancia de Cook} & Cuánto cambian todos los β al quitar una
+observación. Umbral clásico 1; umbral exigente 4/n & Máximo 0,023 \\
+\textbf{Residuo de devianza} & La contribución de cada observación a la
+falta de ajuste, con signo. En respuestas 0/1 siempre forma dos
+``bandas'' & Figura de diagnóstico \\
+\textbf{Residuos agrupados} & Se agrupan los estudiantes por su
+probabilidad predicha y se compara el promedio real con el predicho. Si
+caen dentro de ±2 EE, el modelo está bien calibrado & 18 de 20 grupos
+dentro tras corregir los pesos \\
+\textbf{Calibración} & Que las probabilidades predichas coincidan con
+las frecuencias reales & Predicha 43,5 \% → corregida 39,1 \% \\
+\textbf{Separación (casi) completa} & Cuando una combinación de
+variables predice casi perfectamente la clase, los β se disparan y se
+vuelven muy sensibles a pocos casos & Al quitar 25 influyentes los OR
+cambian mucho \\
+\textbf{Matriz de confusión} & Tabla de 2×2 con verdaderos y falsos
+positivos y negativos & Train y test de los 3 modelos \\
+\textbf{Accuracy (exactitud)} & \% de predicciones correctas & M3:
+0,878 \\
+\textbf{Precision (precisión)} & De los que el modelo marca como
+``abandono'', qué \% realmente abandona & M3: 0,829 \\
+\textbf{Recall (sensibilidad)} & De los que realmente abandonan, qué \%
+detecta el modelo. Es la métrica clave en una alerta temprana & M3:
+0,866 \\
+\textbf{F1-score} & Media armónica de precisión y recall & M3: 0,847 \\
+\textbf{Umbral de clasificación} & La probabilidad a partir de la cual
+se dice ``abandona''. Por defecto 0,5; se puede mover según cuántas
+alertas se pueden atender & 0,5 sobre el modelo ponderado \\
+\textbf{Curva ROC} & Gráfico de la tasa de verdaderos positivos (recall)
+contra la de falsos positivos para todos los umbrales posibles & Figura
+ROC \\
+\textbf{AUC} & Área bajo la curva ROC: probabilidad de que el modelo le
+asigne más riesgo a un desertor que a un titulado elegidos al azar. 0,5
+= azar, 1 = perfecto & 0,940 \\
+\textbf{IC bootstrap del AUC} & Se remuestrea el conjunto de test 2.000
+veces y se calcula el AUC en cada una & {[}0,923; 0,955{]} \\
+\textbf{Comparación pareada} & Se usan \textbf{las mismas} remuestras
+para dos modelos y se mira la distribución de la diferencia; si su IC
+incluye 0, empatan & M3 − M2: {[}−0,004; 0,003{]} \\
+\textbf{Validación cruzada estratificada (k = 5)} & Dividir el train en
+5 partes con la misma proporción de clases, entrenar con 4 y evaluar con
+1, cinco veces & AUC 0,925 ± 0,013 \\
+\textbf{Bootstrap de coeficientes} & Remuestrear las filas del train,
+reajustar el modelo y guardar los β, miles de veces. Da IC sin suponer
+normalidad & 2.000 remuestras \\
+\textbf{Parámetro inestable} & En esta S3: IC bootstrap que incluye 0,
+signo que cambia en más del 5 \% de las remuestras o IC bootstrap más de
+un 20 \% más ancho que el tradicional & Ninguno \\
+\textbf{IRLS} & Mínimos cuadrados ponderados iterativos: el algoritmo
+con que se ajusta una regresión logística. Lo usamos a mano para que el
+bootstrap fuera rápido & Coincide con statsmodels \\
+\textbf{Imputación acotada} & Recortar las predicciones de la imputación
+al rango válido de la variable & Nota en 0--20 \\
+\textbf{Regresión en dos partes} & Un modelo para ``¿es cero?'' y otro
+para el valor cuando no es cero & Nota 0 si hay 0 aprobadas \\
+\textbf{Breusch-Pagan} & Prueba de heterocedasticidad: ¿la varianza de
+los residuos cambia con los predictores? & p \textless{} 0,001 en ambos
+imputadores \\
+\textbf{RMSE} & Raíz del error cuadrático medio: el error típico de una
+predicción, en las unidades de la variable & Nota: 1,08 puntos \\
+\textbf{Sesgo de atenuación} & Cuando los valores imputados son poco
+variables (como la media), la relación con otras variables se debilita y
+los coeficientes se acercan a 0 (OR hacia 1) & OR de la nota 0,83 con la
+media \\
+\textbf{Causalidad inversa} & Cuando el ``efecto'' puede ser la causa:
+quien ya decidió abandonar deja de pagar & Aranceles atrasados \\
+\end{longtable}
+
+\end{document}
