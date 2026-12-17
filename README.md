@@ -9,7 +9,7 @@ Repositorio personal con el material, apuntes y trabajos del **Magíster en Cien
 <!-- ESTADO:INICIO -->
 ## Estado del programa
 
-_Actualizado automáticamente el 16 dic 2026. Fechas: calendario oficial de la cohorte 2026-3, que puede cambiar._
+_Actualizado automáticamente el 17 dic 2026. Fechas: calendario oficial de la cohorte 2026-3, que puede cambiar._
 
 `███░░░░░░░░░░░░░░░░░` **3 de 20** actividades terminadas (15 %)
 
@@ -21,7 +21,7 @@ _Actualizado automáticamente el 16 dic 2026. Fechas: calendario oficial de la c
 
 | Código | Asignatura | Inicio | Término | Días restantes | Carpeta |
 |---|---|---|---|:-:|---|
-| MCDI502 | Gestión de Datos y Tecnologías Big Data | 14 dic 2026 | 17 ene 2027 | 32 | — |
+| MCDI502 | Gestión de Datos y Tecnologías Big Data | 14 dic 2026 | 17 ene 2027 | 31 | — |
 
 ### ✅ Terminadas
 
